@@ -18,8 +18,8 @@ struct MainTabView: View {
     }
 
     /// Checked on every return to the foreground, because the moment that
-    /// matters — the automation has already refreshed the wallpaper on a
-    /// second morning — happens while the app is closed.
+    /// matters — the automation has refreshed the wallpaper — happens while
+    /// the app is closed.
     private func askForReviewIfAutomationHasProvedItself() async {
         // Let the app finish appearing first; a prompt over a launch
         // transition reads as an interruption, not a question.
@@ -29,7 +29,6 @@ struct MainTabView: View {
         // it on nobody.
         guard UIApplication.shared.applicationState == .active else { return }
         guard ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: AutomationStatus.firstRunDate(),
             lastRun: AutomationStatus.lastRunDate
         ) else { return }
         requestReview()

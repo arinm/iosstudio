@@ -239,7 +239,7 @@ struct ExportView: View {
             exportSuccess = true
             AnalyticsService.shared.track(.exportCompleted, properties: analyticsProperties)
 
-            // Ask for a review after a few genuine successes (positive moment).
+            // Ask for a review after the first saved wallpaper (positive moment).
             // Threshold + once-per-version gating live in ReviewRequestManager;
             // iOS additionally throttles the actual prompt.
             if ReviewRequestManager.registerPositiveMomentAndShouldPrompt() {

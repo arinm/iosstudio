@@ -33,8 +33,12 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.lockscreenstudio.app
         INFOPLIST_FILE: LockScreenStudio/Sources/App/Info.plist
         GENERATE_INFOPLIST_FILE: false
-        MARKETING_VERSION: "1.15.0"
-        CURRENT_PROJECT_VERSION: "21"
+        MARKETING_VERSION: "1.16.0"
+        CURRENT_PROJECT_VERSION: "22"
+        # Shipped only so App Store Product Page Optimization can test them
+        # against the primary icon: a test may only use icons in the live
+        # binary. Drawn by build/appstore/icons.py.
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIconCalendar AppIconLockScreen AppIconTodo"
     entitlements:
       path: LockScreenStudio/LockScreenStudio.entitlements
       properties:
@@ -60,8 +64,8 @@ targets:
         GENERATE_INFOPLIST_FILE: false
         SKIP_INSTALL: YES
         CODE_SIGN_STYLE: Automatic
-        MARKETING_VERSION: "1.15.0"
-        CURRENT_PROJECT_VERSION: "21"
+        MARKETING_VERSION: "1.16.0"
+        CURRENT_PROJECT_VERSION: "22"
         TARGETED_DEVICE_FAMILY: "1"
     entitlements:
       path: LockScreenStudioWidget/LockScreenStudioWidget.entitlements

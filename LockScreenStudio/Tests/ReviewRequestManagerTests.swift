@@ -17,17 +17,16 @@ final class ReviewRequestManagerTests: XCTestCase {
         super.tearDown()
     }
 
-    func testDoesNotPromptBeforeThreshold() {
-        XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
-        XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
+    /// The first saved wallpaper is the positive moment: asking only after the
+    /// third meant almost nobody was ever asked.
+    func testPromptsOnTheFirstSuccessfulExport() {
+        XCTAssertTrue(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
     }
 
-    func testPromptsExactlyOnceAtThreshold() {
-        XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
-        XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
-        // 3rd success crosses the threshold → prompt.
+    func testPromptsOncePerVersion() {
         XCTAssertTrue(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
         // Further successes on the same version do not prompt again.
+        XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
         XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0"))
     }
 
@@ -35,7 +34,7 @@ final class ReviewRequestManagerTests: XCTestCase {
         for _ in 0..<3 {
             _ = ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0")
         }
-        // Already past threshold; a new version allows one more prompt.
+        // A new version allows one more prompt.
         XCTAssertTrue(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.1"))
         XCTAssertFalse(ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.1"))
     }

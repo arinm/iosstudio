@@ -1,5 +1,6 @@
 import XCTest
 import EventKit
+import UIKit
 @testable import LockScreenStudio
 
 /// Renders the wallpapers that appear in the App Store screenshots, through the
@@ -18,10 +19,12 @@ import EventKit
 @MainActor
 final class AppStoreWallpaperRenders: XCTestCase {
 
-    /// Tuesday 10 March 2026, 09:41 — the day the screenshots are set on.
+    /// Tuesday 12 January 2027, 09:41 — the day the screenshots are set on.
+    /// The month grid prints the month and year, so a date in the past would
+    /// make the store page look abandoned.
     private let day: Date = {
         var c = DateComponents()
-        c.year = 2026; c.month = 3; c.day = 10; c.hour = 9; c.minute = 41
+        c.year = 2027; c.month = 1; c.day = 12; c.hour = 9; c.minute = 41
         return Calendar.current.date(from: c)!
     }()
 
@@ -29,6 +32,11 @@ final class AppStoreWallpaperRenders: XCTestCase {
     private let store = EKEventStore()
 
     override func setUp() async throws {
+        // Seeding deletes every event in the screenshot month, in every
+        // calendar: on a real phone that would be the owner's own January.
+        #if !targetEnvironment(simulator)
+        try XCTSkipIf(true, "seeds and wipes Calendar data: run it on a simulator only")
+        #endif
         guard let dir = ProcessInfo.processInfo.environment["APPSTORE_SHOTS_DIR"] else {
             throw XCTSkip("Set APPSTORE_SHOTS_DIR to render the App Store wallpapers")
         }
@@ -75,6 +83,73 @@ final class AppStoreWallpaperRenders: XCTestCase {
                             TodoItem(text: "Renew passport", sortOrder: 2),
                             TodoItem(text: "Water the plants", sortOrder: 3),
                          ])
+    }
+
+    /// The first screenshot: the month and today's agenda over a photo, which
+    /// is what people searching "lock screen calendar" expect to see.
+    func testCalendar() async throws {
+        try await seedEvents([
+            (9, 30, "Design review"),
+            (12, 30, "Lunch with Maya"),
+            (16, 0, "Dentist"),
+            (19, 0, "Yoga class"),
+        ], otherDays: [4, 7, 8, 14, 15, 19, 21, 22, 26, 28])
+        let month = PanelConfiguration(panelType: .monthlyCalendar, sortOrder: 0, title: "Calendar")
+        month.encodeConfig(MonthlyCalendarConfig())
+        month.isTitleShown = false
+        let agenda = PanelConfiguration(panelType: .agenda, sortOrder: 1, title: "Today")
+        agenda.encodeConfig(AgendaConfig())
+
+        try await render("wall_calendar", background: "photo", accent: "orange",
+                         panels: [month, agenda], photo: "bg_dusk.jpg", dim: 0.25)
+    }
+
+    /// The second screenshot: a to-do list on the Lock Screen.
+    func testTodo() async throws {
+        let todo = PanelConfiguration(panelType: .todo, sortOrder: 0, title: "To-Do")
+        todo.encodeConfig(TodoConfig(showCompleted: true, maxItems: 6))
+        let top = PanelConfiguration(panelType: .topThree, sortOrder: 1, title: "Top 3")
+        top.encodeConfig(TopThreeConfig())
+
+        try await render("wall_todo", background: "photo", accent: "orange",
+                         panels: [todo, top],
+                         priorities: [
+                            PriorityItem(text: "Plan the year ahead", rank: 1, date: day),
+                            PriorityItem(text: "Send the Q1 report", rank: 2, date: day),
+                            PriorityItem(text: "Call Grandma", rank: 3, date: day),
+                         ],
+                         todos: [
+                            TodoItem(text: "Book flights to Tokyo", isCompleted: true, sortOrder: 0),
+                            TodoItem(text: "Renew gym membership", sortOrder: 1),
+                            TodoItem(text: "Buy Leo's birthday gift", sortOrder: 2),
+                            TodoItem(text: "Pay the electricity bill", sortOrder: 3),
+                            TodoItem(text: "Water the plants", sortOrder: 4),
+                         ],
+                         photo: "bg_dawn.jpg", dim: 0.2)
+    }
+
+    /// The third screenshot: what the automation leaves on the Lock Screen at
+    /// 7 AM. The same day as the calendar shot, on the morning background.
+    func testMorning() async throws {
+        try await seedEvents([
+            (9, 30, "Design review"),
+            (12, 30, "Lunch with Maya"),
+            (16, 0, "Dentist"),
+            (19, 0, "Yoga class"),
+        ])
+        let agenda = PanelConfiguration(panelType: .agenda, sortOrder: 0, title: "Today")
+        agenda.encodeConfig(AgendaConfig())
+        let top = PanelConfiguration(panelType: .topThree, sortOrder: 1, title: "Top 3")
+        top.encodeConfig(TopThreeConfig())
+
+        try await render("wall_morning", background: "photo", accent: "orange",
+                         panels: [agenda, top],
+                         priorities: [
+                            PriorityItem(text: "Plan the year ahead", rank: 1, date: day),
+                            PriorityItem(text: "Send the Q1 report", rank: 2, date: day),
+                            PriorityItem(text: "30-minute run", rank: 3, date: day),
+                         ],
+                         photo: "bg_dawn.jpg", dim: 0.2)
     }
 
     func testReminders() async throws {
@@ -135,7 +210,9 @@ final class AppStoreWallpaperRenders: XCTestCase {
         panels: [PanelConfiguration],
         priorities: [PriorityItem] = [],
         todos: [TodoItem] = [],
-        health: [Date: Int] = [:]
+        health: [Date: Int] = [:],
+        photo: String? = nil,
+        dim: CGFloat = 0.45
     ) async throws {
         let defaults = UserDefaults.standard
         defaults.set(background, forKey: "backgroundMode")
@@ -155,24 +232,38 @@ final class AppStoreWallpaperRenders: XCTestCase {
                                                 todos: todos, date: day)
         let (position, clockPadding) = ExportService.readLayoutSettings()
         let preset = DevicePreset.allPresets.first { $0.id == "iphone18promax" }!
+        // A photo comes from the same folder the renders go to: the sample
+        // backgrounds painted by build/appstore/backgrounds.py.
+        let background = try photo.map { name -> UIImage in
+            let url = outputDir.appendingPathComponent(name)
+            guard let image = UIImage(contentsOfFile: url.path) else {
+                throw XCTSkip("missing \(url.path): run build/appstore/backgrounds.py first")
+            }
+            return image
+        }
         let result = try WallpaperRenderer().render(.init(
             panels: data,
             theme: ExportService.buildRenderTheme(from: nil),
             devicePreset: preset,
             contentPosition: position,
-            clockTopPadding: clockPadding
+            clockTopPadding: clockPadding,
+            backgroundImage: background,
+            photoDim: dim
         ))
         try result.imageData.write(to: outputDir.appendingPathComponent("\(name).png"))
     }
 
     // MARK: - Seeding the simulator
 
-    private func seedEvents(_ events: [(Int, Int, String)]) async throws {
+    /// Today's events, plus one event on each of `otherDays` (days of the same
+    /// month) so the month grid has dots to draw.
+    private func seedEvents(_ events: [(Int, Int, String)], otherDays: [Int] = []) async throws {
         let granted = try await store.requestFullAccessToEvents()
         try XCTSkipUnless(granted, "grant Calendar access to com.lockscreenstudio.app first")
         let cal = Calendar.current
-        let start = cal.startOfDay(for: day)
-        let end = cal.date(byAdding: .day, value: 1, to: start)!
+        let monthStart = cal.dateInterval(of: .month, for: day)!
+        let start = monthStart.start
+        let end = monthStart.end
         for old in store.events(matching: store.predicateForEvents(withStart: start, end: end, calendars: nil)) {
             try store.remove(old, span: .thisEvent, commit: false)
         }
@@ -181,6 +272,16 @@ final class AppStoreWallpaperRenders: XCTestCase {
             let event = EKEvent(eventStore: store)
             event.title = title
             event.startDate = cal.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
+            event.endDate = event.startDate.addingTimeInterval(3600)
+            event.calendar = target
+            try store.save(event, span: .thisEvent, commit: false)
+        }
+        for dayOfMonth in otherDays {
+            var c = cal.dateComponents([.year, .month], from: day)
+            c.day = dayOfMonth; c.hour = 10
+            let event = EKEvent(eventStore: store)
+            event.title = "Busy"
+            event.startDate = cal.date(from: c)!
             event.endDate = event.startDate.addingTimeInterval(3600)
             event.calendar = target
             try store.save(event, span: .thisEvent, commit: false)

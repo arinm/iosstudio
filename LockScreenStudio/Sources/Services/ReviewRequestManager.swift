@@ -8,7 +8,10 @@ import Foundation
 enum ReviewRequestManager {
     static let successCountKey = "reviewSuccessfulExportCount"
     static let lastPromptedVersionKey = "reviewLastPromptedVersion"
-    static let promptThreshold = 3
+    /// The first saved wallpaper is the moment the app has just delivered what
+    /// the store page promised. Waiting for a third (the old value) meant
+    /// almost nobody was ever asked: the app had one rating in nine months.
+    static let promptThreshold = 1
 
     /// Records a positive moment and returns whether the caller should show the
     /// review prompt now. Returns true at most once per `currentVersion`, the
@@ -35,21 +38,19 @@ enum ReviewRequestManager {
     ///
     /// The export trigger above never fires for the people most likely to rate
     /// well: once the automation works, nobody exports by hand again. This asks
-    /// on an app open after the automation has refreshed the wallpaper on two
-    /// different days — one run could be a test tap; two days means it has
-    /// become part of their morning.
+    /// on the first app open after the automation has refreshed the wallpaper
+    /// once. Even a test tap counts: the user has just watched their Lock
+    /// Screen change by itself, which is the app's best moment. Waiting for a
+    /// second morning lost most of these people.
     ///
     /// Shares `lastPromptedVersionKey` with the export path, so the two
     /// triggers together still ask at most once per version.
     static func shouldPromptAfterAutomation(
-        firstRun: Date?,
         lastRun: Date?,
-        calendar: Calendar = .current,
         defaults: UserDefaults = .standard,
         currentVersion: String = Self.currentShortVersion
     ) -> Bool {
-        guard let firstRun, let lastRun,
-              !calendar.isDate(firstRun, inSameDayAs: lastRun) else { return false }
+        guard lastRun != nil else { return false }
         if defaults.string(forKey: lastPromptedVersionKey) == currentVersion {
             return false
         }

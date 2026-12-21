@@ -264,6 +264,14 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            // Opens the App Store's write-a-review sheet. The system prompt is
+            // throttled by iOS, so this is the one way a happy user can always
+            // leave a rating.
+            Link(destination: URL(string: "https://apps.apple.com/app/id6761021115?action=write-review")!) {
+                Label("Rate Lock Screen Studio", systemImage: "star")
+            }
+            .accessibilityIdentifier("settings.rateApp")
+
             Link("Privacy Policy", destination: URL(string: "https://www.lockscreenstudio.com/privacy")!)
             Link("Terms of Service", destination: URL(string: "https://www.lockscreenstudio.com/terms")!)
         }

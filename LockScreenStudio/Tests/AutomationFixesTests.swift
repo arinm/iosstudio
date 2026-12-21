@@ -52,7 +52,7 @@ final class AutomationTemplateTests: XCTestCase {
     }
 }
 
-/// The rating prompt only fired after three manual exports, so the people the
+/// The rating prompt used to fire only after manual exports, so the people the
 /// automation works for — who never export by hand again — were never asked.
 final class AutomationReviewPromptTests: XCTestCase {
 
@@ -78,24 +78,19 @@ final class AutomationReviewPromptTests: XCTestCase {
 
     func testNeverRunDoesNotPrompt() {
         XCTAssertFalse(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: nil, lastRun: nil, calendar: cal, defaults: defaults, currentVersion: "1.0"))
+            lastRun: nil, defaults: defaults, currentVersion: "1.0"))
     }
 
-    /// One run could be the user tapping ▶ to test it.
-    func testRunsOnOneDayDoNotPrompt() {
-        XCTAssertFalse(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: day(20, hour: 7), lastRun: day(20, hour: 22),
-            calendar: cal, defaults: defaults, currentVersion: "1.0"))
-    }
-
-    func testRunsOnTwoDaysPromptOncePerVersion() {
+    /// The first run, even a test tap, is the moment the user has just watched
+    /// the Lock Screen change by itself.
+    func testFirstRunPromptsOncePerVersion() {
         XCTAssertTrue(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: day(20), lastRun: day(21), calendar: cal, defaults: defaults, currentVersion: "1.0"))
+            lastRun: day(20), defaults: defaults, currentVersion: "1.0"))
         XCTAssertFalse(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: day(20), lastRun: day(22), calendar: cal, defaults: defaults, currentVersion: "1.0"),
+            lastRun: day(21), defaults: defaults, currentVersion: "1.0"),
             "a second prompt on the same version is nagging")
         XCTAssertTrue(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: day(20), lastRun: day(23), calendar: cal, defaults: defaults, currentVersion: "1.1"))
+            lastRun: day(22), defaults: defaults, currentVersion: "1.1"))
     }
 
     /// Both triggers together still ask at most once per version.
@@ -104,22 +99,13 @@ final class AutomationReviewPromptTests: XCTestCase {
             _ = ReviewRequestManager.registerPositiveMomentAndShouldPrompt(defaults: defaults, currentVersion: "1.0")
         }
         XCTAssertFalse(ReviewRequestManager.shouldPromptAfterAutomation(
-            firstRun: day(20), lastRun: day(21), calendar: cal, defaults: defaults, currentVersion: "1.0"))
+            lastRun: day(20), defaults: defaults, currentVersion: "1.0"))
     }
 
-    func testFirstRunIsKeptAcrossLaterRuns() {
+    func testRecordRunKeepsTheLatestRun() {
         AutomationStatus.recordRun(at: day(20), defaults: defaults)
         AutomationStatus.recordRun(at: day(21), defaults: defaults)
-        XCTAssertEqual(AutomationStatus.firstRunDate(defaults: defaults), day(20))
         XCTAssertEqual(AutomationStatus.lastRunDate(defaults: defaults), day(21))
-    }
-
-    /// People already relying on the automation before this update have a last
-    /// run but no first run. They count from when they actually started.
-    func testExistingInstallsSeedFirstRunFromTheirLastRun() {
-        defaults.set(day(10), forKey: "lastAutomationRun")
-        AutomationStatus.recordRun(at: day(20), defaults: defaults)
-        XCTAssertEqual(AutomationStatus.firstRunDate(defaults: defaults), day(10))
     }
 }
 
