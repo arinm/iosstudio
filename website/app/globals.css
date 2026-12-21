@@ -89,3 +89,75 @@ body {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
+
+/* Guides and the wallpaper page: long-form text on the dark site. */
+.article > * {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.article > .wide {
+  max-width: 72rem;
+}
+.article h2 {
+  margin-top: 3.5rem;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.article h3 {
+  margin-top: 2.25rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.article p,
+.article li {
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.75;
+}
+.article p {
+  margin-top: 1.1rem;
+}
+.article ol,
+.article ul {
+  margin-top: 1.1rem;
+  padding-left: 1.4rem;
+}
+.article ol {
+  list-style: decimal;
+}
+.article ul {
+  list-style: disc;
+}
+.article li {
+  margin-top: 0.6rem;
+  padding-left: 0.3rem;
+}
+.article li::marker {
+  color: rgba(129, 140, 248, 0.8);
+  font-weight: 600;
+}
+.article strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+.article a {
+  color: #a5b4fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(165, 180, 252, 0.4);
+}
+.article a:hover {
+  text-decoration-color: #a5b4fc;
+}
+.article .note {
+  margin-top: 1.5rem;
+  border-left: 3px solid rgba(129, 140, 248, 0.6);
+  padding: 0.25rem 0 0.25rem 1.1rem;
+}
+.article .note p {
+  margin-top: 0.4rem;
+}

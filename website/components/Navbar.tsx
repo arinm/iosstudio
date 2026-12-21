@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { appStoreUrl } from "@/lib/links";
 
+// Absolute ("/#…"), so they also work from the guides and the wallpaper page.
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: "/#features" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "2027 Wallpapers", href: "/2027-calendar-wallpapers" },
+  { label: "Guides", href: "/guides" },
 ];
 
 export default function Navbar() {
@@ -33,7 +36,7 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-500/20">
             <svg
               width="18"
@@ -60,7 +63,7 @@ export default function Navbar() {
           <span className="font-semibold text-sm text-white tracking-tight">
             Lock Screen Studio
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">

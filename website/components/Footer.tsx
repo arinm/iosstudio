@@ -1,11 +1,16 @@
 import { appStoreUrl } from "@/lib/links";
+import { GUIDES, WALLPAPERS_2027 } from "@/lib/site";
 
 const footerLinks = {
   Product: [
-    { label: "Features", href: "#features" },
-    { label: "Templates", href: "#features" },
-    { label: "How it works", href: "#how-it-works" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Features", href: "/#features" },
+    { label: "Templates", href: "/#features" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "FAQ", href: "/#faq" },
+  ],
+  Free: [
+    { label: WALLPAPERS_2027.label, href: WALLPAPERS_2027.href },
+    ...GUIDES.map((g) => ({ label: g.label, href: g.href })),
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -17,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/5 py-16 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5">
