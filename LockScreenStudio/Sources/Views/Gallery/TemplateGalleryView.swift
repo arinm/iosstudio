@@ -6,6 +6,7 @@ struct TemplateGalleryView: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
     @EnvironmentObject private var templateImportCoordinator: TemplateImportCoordinator
+    @EnvironmentObject private var deepLinkCoordinator: DeepLinkCoordinator
     @State private var showSettings = false
     @State private var showPaywall = false
     @State private var showHistory = false
@@ -84,9 +85,13 @@ struct TemplateGalleryView: View {
         .onAppear {
             TemplateSeeder.seedIfNeeded(context: modelContext)
             importPendingTemplateIfNeeded()
+            openPendingDeepLink()
         }
         .onChange(of: templateImportCoordinator.pendingURL) {
             importPendingTemplateIfNeeded()
+        }
+        .onChange(of: deepLinkCoordinator.pending) {
+            openPendingDeepLink()
         }
     }
 
@@ -270,6 +275,15 @@ struct TemplateGalleryView: View {
     private func importPendingTemplateIfNeeded() {
         guard let url = templateImportCoordinator.consumePendingURL() else { return }
         importTemplate(from: url, source: "open_url")
+    }
+
+    /// A link that arrived before the gallery existed (during onboarding, or
+    /// on a cold launch) is opened from `onAppear`.
+    private func openPendingDeepLink() {
+        switch deepLinkCoordinator.consume() {
+        case .history: showHistory = true
+        case nil: break
+        }
     }
 
     private func importTemplate(from url: URL, source: String) {
@@ -472,5 +486,6 @@ struct TemplateCardView: View {
         TemplateGalleryView()
             .environmentObject(SubscriptionManager())
             .environmentObject(TemplateImportCoordinator())
+            .environmentObject(DeepLinkCoordinator())
     }
 }

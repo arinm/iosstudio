@@ -148,28 +148,25 @@ App Store Connect → the app → In-App Events → (+):
 | Event purpose | Attract new users |
 | Priority | High |
 | Purchase requirement | None (to-dos, History and the widgets are free) |
-| Deep link | Leave empty (see below) |
+| Deep link | `lockscreenstudio://history` (opens History; added in 1.16.0 build 23) |
 | Primary language | English (U.S.) |
 | Countries or regions | All |
-| Event start | 1 Jan 2027, 00:00 |
-| Event end | 31 Jan 2027, 23:59 (Apple's maximum is 31 days) |
+| Event start | 1 Jan 2027, 00:00 Pacific (08:00 UTC) |
+| Event end | 31 Jan 2027, 23:59 Pacific (Apple's maximum is 31 days) |
 | Publish start | Today. Apple allows at most 14 days before the start, so any date from 18 Dec on |
 
-- **Deep link.** The app has no URL scheme yet, so there is nothing to link
-  to. Without one, Open launches the app on the gallery, and History is the
-  chart button in its toolbar. Apple's pages don't say whether the field is
-  required. If App Store Connect won't save the event without one, the event
-  needs a version with a URL scheme first.
+- **Deep link.** App Store Connect saves an event without one but won't let
+  it go to review, so 1.16.0 (build 23) adds the `lockscreenstudio` URL
+  scheme: `lockscreenstudio://history` opens History, also on a cold launch
+  and after onboarding (`DeepLinkCoordinator`, covered by `DeepLinkUITests`).
 - **Media.** Both images show the app's own "Your Year" widget, redrawn as it
   looks on 31 January 2027 for someone who finished the challenge. They
   contain no event or app name, border or gradient, as Apple asks. The bottom
   third is left calm, because the store lays the event's text over it. Check
   that in the preview App Store Connect shows after the upload. Script:
   `build/appstore/event.py`.
-- **Review.** 1.15.0 is approved, so the event can go in on its own
-  (Add for Review), without a new version. It is reviewed against 1.15.0,
-  which already has History and the widget. Submit it before Christmas, when
-  reviews slow down.
+- **Review.** The deep link needs 1.16.0, so the event goes to review together
+  with it, in one submission. Submit before Christmas, when reviews slow down.
 - **Wording rules followed:** no prices, no "best" or "#1", no all caps, no
   call to action as the name, and no event-type word in the name, since the
   badge already says "Challenge".

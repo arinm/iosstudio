@@ -39,4 +39,5 @@ struct MainTabView: View {
     MainTabView()
         .environmentObject(SubscriptionManager())
         .environmentObject(TemplateImportCoordinator())
+        .environmentObject(DeepLinkCoordinator())
 }

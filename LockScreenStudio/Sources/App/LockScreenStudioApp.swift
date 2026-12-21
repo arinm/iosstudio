@@ -6,6 +6,7 @@ import BackgroundTasks
 struct LockScreenStudioApp: App {
     @StateObject private var subscriptionManager = SubscriptionManager()
     @StateObject private var templateImportCoordinator = TemplateImportCoordinator()
+    @StateObject private var deepLinkCoordinator = DeepLinkCoordinator()
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     private let backgroundTaskManager = BackgroundTaskManager.shared
 
@@ -43,11 +44,13 @@ struct LockScreenStudioApp: App {
             }
             .environmentObject(subscriptionManager)
             .environmentObject(templateImportCoordinator)
+            .environmentObject(deepLinkCoordinator)
             .onAppear {
                 backgroundTaskManager.registerTasks()
                 backgroundTaskManager.scheduleRefreshIfEnabled()
             }
             .onOpenURL { url in
+                if deepLinkCoordinator.handle(url) { return }
                 guard url.pathExtension.lowercased() == "lockscreenstudio" else { return }
                 templateImportCoordinator.enqueue(url)
             }
