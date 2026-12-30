@@ -1,146 +1,112 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
+import { AppleIcon, Brand, GlobeIcon } from "@/components/Icons";
+import { alternates, getPages, getUi, homeHref } from "@/lib/content";
+import { localeById, type Locale } from "@/lib/i18n";
 import { appStoreUrl } from "@/lib/links";
 
-// Absolute ("/#…"), so they also work from the guides and the wallpaper page.
-const navLinks = [
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "2027 Wallpapers", href: "/2027-calendar-wallpapers" },
-  { label: "Guides", href: "/guides" },
-];
-
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+/** The two menus are native popovers: they open, close on a tap outside or
+ *  Escape, and need no script. Changing country is a full page load, because
+ *  the language of the whole document changes with it. */
+export default function Navbar({ locale, pageId }: { locale: Locale; pageId: string }) {
+  const { nav } = getUi(locale);
+  const pages = getPages(locale);
+  const home = homeHref(locale);
+  const links = [
+    { href: pages.get("templates")?.href, label: nav.templates },
+    { href: `${home}#how-it-works`, label: nav.howItWorks },
+    { href: pages.get("wallpapers-2027")?.href, label: nav.wallpapers },
+    { href: pages.get("guides")?.href, label: nav.guides },
+  ].filter((l) => l.href);
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-black/70 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Phone body */}
-              <rect x="5" y="2" width="14" height="20" rx="3" stroke="white" strokeWidth="1.5" />
-              {/* Dynamic Island */}
-              <rect x="9.5" y="3.5" width="5" height="1.5" rx="0.75" fill="white" fillOpacity="0.4" />
-              {/* Dashboard lines */}
-              <rect x="8" y="7" width="8" height="1.2" rx="0.6" fill="white" fillOpacity="0.9" />
-              <rect x="8" y="9.5" width="5.5" height="1" rx="0.5" fill="white" fillOpacity="0.5" />
-              <rect x="8" y="11.5" width="7" height="1" rx="0.5" fill="white" fillOpacity="0.5" />
-              <rect x="8" y="13.5" width="4" height="1" rx="0.5" fill="white" fillOpacity="0.5" />
-              {/* Accent dot */}
-              <circle cx="16.5" y="9.5" cy="10" r="1" fill="#a5b4fc" />
-              {/* Home indicator */}
-              <rect x="9.5" y="19.5" width="5" height="1" rx="0.5" fill="white" fillOpacity="0.3" />
-            </svg>
-          </div>
-          <span className="font-semibold text-sm text-white tracking-tight">
-            Lock Screen Studio
-          </span>
-        </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/70 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+        <a href={home} aria-label="Lock Screen Studio">
+          <Brand />
+        </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-white/60 hover:text-white transition-colors"
-            >
-              {link.label}
+        <div className="hidden items-center gap-7 lg:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-sm whitespace-nowrap text-white/65 transition-colors hover:text-white">
+              {l.label}
             </a>
           ))}
         </div>
 
-        {/* CTA */}
-        <a
-          href={appStoreUrl("navbar")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-sm font-medium text-white hover:bg-white/5 transition-colors"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-          </svg>
-          Get the App
-        </a>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-white/60"
-          aria-label="Toggle menu"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+        <div className="flex items-center gap-1 sm:gap-3">
+          <button
+            type="button"
+            popoverTarget="region-menu"
+            aria-label={`${nav.region}: ${locale.region}, ${locale.language}`}
+            className="flex h-11 items-center gap-2 rounded-full px-3 text-sm text-white/65 transition-colors hover:text-white"
           >
-            {mobileOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-black/95 backdrop-blur-xl border-t border-white/5 px-6 py-4 space-y-3"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block text-sm text-white/60 hover:text-white py-2"
-            >
-              {link.label}
-            </a>
-          ))}
+            <GlobeIcon />
+            <span className="hidden sm:inline">{locale.language}</span>
+          </button>
           <a
-            href={appStoreUrl("navbar_mobile")}
+            href={appStoreUrl(locale, "navbar")}
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-sm text-center font-medium text-white py-2.5 mt-2 rounded-full border border-white/20"
+            className="hidden items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-white/5 lg:flex"
           >
-            Get the App
+            <AppleIcon size={16} />
+            {nav.getApp}
           </a>
-        </motion.div>
-      )}
-    </motion.nav>
+          <button type="button" popoverTarget="site-menu" aria-label={nav.menu} className="flex h-11 w-11 items-center justify-center text-white/70 lg:hidden">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="region-menu" popover="auto" className="menu">
+        <p className="px-3 pt-2 pb-1 text-xs text-white/45">{nav.region}</p>
+        <RegionList locale={locale} pageId={pageId} className="flex items-baseline justify-between gap-6 rounded-xl px-3 py-2.5 text-sm text-white/80 hover:bg-white/8 aria-[current]:text-white aria-[current]:font-semibold" />
+      </div>
+
+      <div id="site-menu" popover="auto" className="menu">
+        {links.map((l) => (
+          <a key={l.href} href={l.href} className="block rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/8">
+            {l.label}
+          </a>
+        ))}
+        <a
+          href={appStoreUrl(locale, "navbar_mobile")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 flex items-center justify-center gap-2 rounded-full bg-indigo-600 px-4 py-3 text-base font-semibold text-white"
+        >
+          <AppleIcon size={16} />
+          {nav.getApp}
+        </a>
+      </div>
+    </header>
+  );
+}
+
+/** The same page for each country, or that language's front page where the
+ *  page has not been written yet. */
+export function RegionList({ locale, pageId, className }: { locale: Locale; pageId: string; className: string }) {
+  const here = new Map(alternates(pageId).map((a) => [a.locale.id, a.href]));
+  return (
+    <ul>
+      {alternates("home").map((a) => {
+        const target = localeById(a.locale.id);
+        return (
+          <li key={target.id}>
+            <a
+              href={here.get(target.id) ?? a.href}
+              hrefLang={target.hreflang[0]}
+              lang={target.htmlLang}
+              aria-current={target.id === locale.id ? "true" : undefined}
+              className={className}
+            >
+              <span>{target.region}</span>
+              <span className="text-white/45">{target.language}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

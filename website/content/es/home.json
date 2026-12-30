@@ -1,0 +1,114 @@
+{
+  "title": "Calendario en la pantalla de bloqueo del iPhone | Lock Screen Studio",
+  "description": "Pon tu agenda, pendientes y cuentas regresivas en la pantalla de bloqueo del iPhone. Un fondo nuevo cada mañana. Gratis para empezar, sin cuenta.",
+  "hero": {
+    "line1": "Tu calendario y tus pendientes,",
+    "line2": "en la pantalla de bloqueo.",
+    "text": "Lock Screen Studio dibuja en tu fondo de pantalla los eventos de hoy, tus tareas, tus prioridades y tus cuentas regresivas. Lo configuras una vez y Atajos de Apple pone uno nuevo en tu pantalla de bloqueo cada mañana.",
+    "secondary": "Ver las 14 plantillas",
+    "note": "Gratis para empezar · iOS 17 o posterior",
+    "alt": "Pantalla de bloqueo de un iPhone con el calendario del mes y los eventos de hoy debajo del reloj"
+  },
+  "showcase": {
+    "todo": "Lista de pendientes y las 3 prioridades en la pantalla de bloqueo de un iPhone",
+    "morning": "La agenda de hoy en la pantalla de bloqueo de un iPhone a las 7 de la mañana",
+    "reminders": "Lista de la app Recordatorios en la pantalla de bloqueo de un iPhone",
+    "countdown": "Cuenta regresiva para un viaje en la pantalla de bloqueo de un iPhone",
+    "streak": "Racha de hábitos y mapa de constancia en la pantalla de bloqueo de un iPhone",
+    "calendar": "Calendario del mes en la pantalla de bloqueo de un iPhone",
+    "theme": "Elección de colores y fondos en Lock Screen Studio"
+  },
+  "auto": {
+    "line1": "Un fondo nuevo.",
+    "line2": "Cada mañana.",
+    "text": "Una automatización en la app Atajos de Apple crea el fondo de hoy a la hora que elijas y lo pone en tu pantalla de bloqueo sin preguntar. Funciona con las plantillas gratis, en iOS 26 y iOS 27.",
+    "link": "Ver la configuración de dos minutos"
+  },
+  "widget": {
+    "eyebrow": "Widget interactivo",
+    "line1": "Marca tus pendientes",
+    "line2": "desde la pantalla de inicio.",
+    "text": "Un toque marca un pendiente como hecho, sin abrir la app. El fondo se pone al día la próxima vez que se dibuja.",
+    "today": "Hoy",
+    "todos": ["Responder el correo de Sara", "Revisar el presupuesto", "Gym a las 6 p.m."],
+    "items": [
+      { "title": "Toca para marcar", "text": "Marca lo que ya hiciste desde el widget, en tamaño chico o mediano." },
+      { "title": "Una sola lista en todos lados", "text": "La app, el widget y el fondo de pantalla leen la misma lista." },
+      { "title": "Tu avance en la pantalla de bloqueo", "text": "Un widget pequeño en la pantalla de bloqueo muestra cuántos pendientes de hoy ya hiciste." }
+    ]
+  },
+  "customize": {
+    "eyebrow": "Hazlo tuyo",
+    "title": "Tus paneles, tus colores, tu foto.",
+    "text": "Parte de una plantilla y decide qué lleva: activa o quita paneles, cambia su orden y elige el estilo.",
+    "items": [
+      "14 plantillas para empezar",
+      "Nueve paneles: eventos, pendientes, top 3, cuenta regresiva, notas y más",
+      "Fondos claros, oscuros, degradados o con foto",
+      "Tamaño, tipo y posición del texto",
+      "Se dibuja al tamaño exacto de la pantalla de tu iPhone"
+    ]
+  },
+  "templates": {
+    "title": "Una plantilla para cada día.",
+    "text": "Desde una sola lista de pendientes hasta todo el día de un vistazo.",
+    "link": "Ver las 14 plantillas"
+  },
+  "how": {
+    "title": "Queda listo en minutos.",
+    "text": "Tres pasos para una pantalla de bloqueo que conoce tu día.",
+    "steps": [
+      { "title": "Elige una plantilla", "text": "Hay catorce: agenda, lista de pendientes, cuenta regresiva, planificador de estudiante, día de reuniones y más." },
+      { "title": "Hazla tuya", "text": "Activa o quita paneles, ordénalos, conecta tus calendarios y una lista de Recordatorios, y elige los colores." },
+      { "title": "Deja que trabaje", "text": "Guarda el fondo tú mismo o deja que Atajos de Apple dibuje y ponga uno nuevo cada mañana." }
+    ]
+  },
+  "free": {
+    "title": "Gratis para tu pantalla de bloqueo",
+    "text": "Para esto no necesitas ninguna app."
+  },
+  "faq": {
+    "title": "Preguntas y respuestas",
+    "items": [
+      {
+        "q": "¿Lock Screen Studio es gratis?",
+        "a": "Sí, para empezar y para seguir usándola. Siete de las 14 plantillas, seis paneles, la automatización de la mañana y tres fondos guardados al día son gratis, sin cuenta y sin anuncios. Pro agrega las demás plantillas, el calendario mensual, los paneles de hábitos y frases, degradados, fondos con foto, más colores y tipos de letra, y exportaciones ilimitadas."
+      },
+      {
+        "q": "¿El fondo cambia solo todos los días?",
+        "a": "Sí, después de configurar una automatización en la app Atajos de Apple. A la hora que elijas, ejecuta Generar fondo de hoy de Lock Screen Studio y luego la acción de Apple Establecer foto como fondo de pantalla. Con Mostrar vista previa desactivado, iOS 26 y iOS 27 cambian la pantalla de bloqueo sin preguntar."
+      },
+      {
+        "q": "¿Funciona con Google Calendar y Outlook?",
+        "a": "Sí. Lee los calendarios de tu iPhone, así que aparece cualquier cuenta que agregues en Configuración: iCloud, Google, Outlook y Exchange."
+      },
+      {
+        "q": "¿Puedo usar mi lista de la app Recordatorios?",
+        "a": "Sí. El panel Por hacer puede mostrar la lista de Recordatorios que elijas, pendientes escritos en la app o ambos juntos, filtrados por hoy o por los próximos 7 días."
+      },
+      {
+        "q": "Si termino una tarea, ¿el fondo se actualiza al momento?",
+        "a": "No. Un fondo de pantalla es una imagen, así que cambia la próxima vez que se dibuja. Mientras tanto, el widget de la pantalla de inicio te deja marcar tareas y el de la pantalla de bloqueo muestra tu avance."
+      },
+      {
+        "q": "¿En qué iPhone funciona?",
+        "a": "En cualquier iPhone con iOS 17 o posterior. El fondo se dibuja para la pantalla de tu modelo, del iPhone 12 al iPhone 18 Pro Max; en los modelos más antiguos se usa el tamaño más cercano. El cambio automático que se describe aquí es para iOS 26 y iOS 27."
+      },
+      {
+        "q": "¿Puedo poner el calendario sobre mi propia foto?",
+        "a": "Sí, los fondos con foto son parte de Pro. Tú eliges la foto y cuánto se oscurece o se desenfoca, y hasta diez fotos pueden turnarse, una por día."
+      },
+      {
+        "q": "¿Cuánto cuesta Pro?",
+        "a": "Pro es una suscripción mensual o anual, y el plan anual empieza con 7 días de prueba gratis. El App Store muestra el precio en tu moneda."
+      }
+    ]
+  },
+  "cta": {
+    "line1": "Mira tu día",
+    "line2": "antes de desbloquear.",
+    "text": "Descarga Lock Screen Studio y pon tu día en la pantalla de bloqueo.",
+    "button": "Descargar gratis",
+    "note": "Gratis con una suscripción Pro opcional · iOS 17 o posterior"
+  }
+}

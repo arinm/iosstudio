@@ -1,0 +1,114 @@
+{
+  "title": "Calendar and To-Do List on Your iPhone Lock Screen | Lock Screen Studio",
+  "description": "Put today's events, your to-do list, priorities and countdowns on your iPhone Lock Screen. A fresh wallpaper every morning. Free to start, no account.",
+  "hero": {
+    "line1": "Your calendar and to-do list,",
+    "line2": "on your iPhone Lock Screen.",
+    "text": "Lock Screen Studio draws today's events, your tasks, priorities and countdowns onto your wallpaper. Set it up once, and Apple Shortcuts puts a fresh one on your Lock Screen every morning.",
+    "secondary": "See the 14 templates",
+    "note": "Free to start · iOS 17 or later",
+    "alt": "iPhone Lock Screen with a month calendar and today's events under the clock"
+  },
+  "showcase": {
+    "todo": "To-do list and top 3 priorities on an iPhone Lock Screen",
+    "morning": "Today's agenda on an iPhone Lock Screen at 7 in the morning",
+    "reminders": "Apple Reminders list on an iPhone Lock Screen",
+    "countdown": "Countdown to a trip on an iPhone Lock Screen",
+    "streak": "Habit streak and heatmap on an iPhone Lock Screen",
+    "calendar": "Month calendar on an iPhone Lock Screen",
+    "theme": "Choosing colors and backgrounds in Lock Screen Studio"
+  },
+  "auto": {
+    "line1": "A fresh wallpaper.",
+    "line2": "Every morning.",
+    "text": "One automation in Apple's Shortcuts app builds today's wallpaper at the time you choose and puts it on your Lock Screen without asking. It works with the free templates, on iOS 26 and iOS 27.",
+    "link": "See the two-minute setup"
+  },
+  "widget": {
+    "eyebrow": "Interactive widget",
+    "line1": "Check off to-dos",
+    "line2": "from your Home Screen.",
+    "text": "One tap marks a to-do done, without opening the app. The wallpaper catches up the next time it's drawn.",
+    "today": "Today",
+    "todos": ["Reply to Sarah's email", "Review the budget", "Gym at 6 pm"],
+    "items": [
+      { "title": "Tap to check off", "text": "Mark anything done right from the widget, in small or medium size." },
+      { "title": "One list everywhere", "text": "The app, the widget and the wallpaper read the same list." },
+      { "title": "Progress on the Lock Screen", "text": "A small Lock Screen widget shows how many of today's to-dos you've done." }
+    ]
+  },
+  "customize": {
+    "eyebrow": "Make it yours",
+    "title": "Your panels, your colors, your photo.",
+    "text": "Start from a template, then decide what goes on it: turn panels on or off, change their order, and pick the look.",
+    "items": [
+      "14 templates to start from",
+      "Nine panels: events, to-dos, top 3, countdown, notes and more",
+      "Light, dark, gradient or photo backgrounds",
+      "Text size, font and position",
+      "Drawn at the exact size of your iPhone's screen"
+    ]
+  },
+  "templates": {
+    "title": "A template for every day.",
+    "text": "From a single to-do list to the whole day at a glance.",
+    "link": "See all 14 templates"
+  },
+  "how": {
+    "title": "Set it up in minutes.",
+    "text": "Three steps to a Lock Screen that knows your day.",
+    "steps": [
+      { "title": "Choose a template", "text": "Fourteen to pick from: agenda, to-do list, countdown, student planner, meeting day and more." },
+      { "title": "Make it yours", "text": "Turn panels on or off, reorder them, connect your calendars and a Reminders list, and choose the colors." },
+      { "title": "Let it run", "text": "Save the wallpaper yourself, or let Apple Shortcuts draw and set a new one every morning." }
+    ]
+  },
+  "free": {
+    "title": "Free for your Lock Screen",
+    "text": "No app needed for these."
+  },
+  "faq": {
+    "title": "Questions and answers",
+    "items": [
+      {
+        "q": "Is Lock Screen Studio free?",
+        "a": "Yes, to start and to keep using. Seven of the 14 templates, six panels, the morning automation and three saved wallpapers a day are free, with no account and no ads. Pro adds the other templates, the month calendar, habit and quote panels, gradients, photo backgrounds, more colors and fonts, and unlimited exports."
+      },
+      {
+        "q": "Does the wallpaper change by itself every day?",
+        "a": "Yes, once you set up one automation in Apple's Shortcuts app. At the time you choose, it runs Generate Today's Wallpaper from Lock Screen Studio and then Apple's own Set Wallpaper Photo action. With Show Preview turned off, iOS 26 and iOS 27 change the Lock Screen without asking."
+      },
+      {
+        "q": "Does it work with Google Calendar and Outlook?",
+        "a": "Yes. It reads the calendars on your iPhone, so any account you add in Settings shows up: iCloud, Google, Outlook and Exchange."
+      },
+      {
+        "q": "Can I use my Apple Reminders list?",
+        "a": "Yes. The To-Do panel can show a Reminders list you choose, to-dos typed in the app, or both together, filtered to today or the next 7 days."
+      },
+      {
+        "q": "If I finish a task, does the wallpaper update right away?",
+        "a": "No. A wallpaper is a picture, so it changes the next time it's drawn. In between, the Home Screen widget lets you check tasks off and the Lock Screen widget shows your progress."
+      },
+      {
+        "q": "Which iPhones does it work on?",
+        "a": "Any iPhone with iOS 17 or later. The wallpaper is drawn for your model's screen, from the iPhone 12 to the iPhone 18 Pro Max; older models get the closest size. The automatic change described here is for iOS 26 and iOS 27."
+      },
+      {
+        "q": "Can I put the calendar over my own photo?",
+        "a": "Yes, photo backgrounds are part of Pro. You choose the photo, how much it's dimmed or blurred, and up to ten photos can take turns, one per day."
+      },
+      {
+        "q": "What does Pro cost?",
+        "a": "Pro is a monthly or yearly subscription, and the yearly plan starts with a 7-day free trial. The App Store shows the price in your currency."
+      }
+    ]
+  },
+  "cta": {
+    "line1": "See your day",
+    "line2": "before you unlock.",
+    "text": "Download Lock Screen Studio and put today on your Lock Screen.",
+    "button": "Download for free",
+    "note": "Free with an optional Pro subscription · iOS 17 or later"
+  }
+}

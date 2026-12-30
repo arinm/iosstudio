@@ -1,0 +1,213 @@
+{
+  "nav": {
+    "templates": "Plantillas",
+    "howItWorks": "Cómo funciona",
+    "wallpapers": "Fondos 2027",
+    "guides": "Guías",
+    "getApp": "Obtener la app",
+    "menu": "Menú",
+    "region": "País o región"
+  },
+  "download": "Descargar en el App Store",
+  "article": {
+    "home": "Inicio",
+    "guides": "Guías",
+    "breadcrumb": "Ruta de navegación",
+    "updated": "Actualizado el {date}",
+    "onThisPage": "En esta página",
+    "more": "Más para tu pantalla de bloqueo",
+    "calloutTitle": "Tu calendario y tus pendientes reales, en la pantalla de bloqueo",
+    "calloutText": "Lock Screen Studio convierte los eventos de hoy, tu lista de pendientes y tus prioridades en un fondo de pantalla, y con Atajos de Apple tienes uno nuevo cada mañana. Funciona con calendarios de iCloud, Google y Outlook. Sin cuenta, sin anuncios."
+  },
+  "footer": {
+    "tagline": "Tu calendario, tus prioridades y tus pendientes en la pantalla de bloqueo del iPhone. Todo al día, cada mañana.",
+    "product": "Producto",
+    "free": "Gratis para tu iPhone",
+    "guides": "Guías",
+    "faq": "Preguntas frecuentes",
+    "legal": "Legal",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio",
+    "rights": "© {year} Lock Screen Studio de {company}. Todos los derechos reservados."
+  },
+  "wallpapers": {
+    "fullYear": "Año 2027 completo",
+    "color": "Color",
+    "black": "Negro",
+    "light": "Claro",
+    "sunday": "Empieza en domingo",
+    "monday": "Empieza en lunes",
+    "alt": "{name}: fondo de pantalla con calendario para la pantalla de bloqueo del iPhone",
+    "open": "Abrir el fondo",
+    "monthPage": "Todos los diseños: {month}",
+    "style": "Fondo",
+    "start": "La semana empieza en",
+    "preview": "Vista previa"
+  },
+  "months": {
+    "path": "fondos-calendario-2027/{slug}",
+    "title": "{month} 2027: fondo de pantalla con calendario, gratis",
+    "description": "{month} 2027: fondo de pantalla con calendario gratis para iPhone, en color, negro o claro, con la semana desde domingo o desde lunes. Sin registro.",
+    "h1": "{month} 2027: fondo de pantalla con calendario para iPhone",
+    "label": "{month} 2027",
+    "lead": "{month} 2027 tiene {days} días y empieza en {weekday}.",
+    "notes": [
+      "Empieza el año con todo el mes a la vista, justo debajo del reloj.",
+      "Cuatro semanas exactas de lunes a domingo: si tu semana empieza en lunes, el mes es un rectángulo perfecto.",
+      "Un mes completo en la pantalla, con cada fin de semana fácil de ubicar.",
+      "Ponlo cuando termine marzo y ten el segundo trimestre a la vista desde el primer día.",
+      "Cinco sábados y cinco domingos para hacer planes, todos a la vista en tu pantalla de bloqueo.",
+      "Vamos a la mitad del año: buen momento para estrenar mes y contar lo que falta.",
+      "Las semanas de vacaciones se planean mejor con el mes en la pantalla que más miras.",
+      "Viajes, días libres o regreso a clases: todo el mes de un vistazo.",
+      "Un mes nuevo para retomar pendientes o arrancar un proyecto.",
+      "Cinco viernes, cinco sábados y cinco domingos: más fin de semana que de costumbre.",
+      "Cuatro semanas para prepararte para el cierre del año.",
+      "La última hoja de 2027, del primer día del mes al último del año."
+    ],
+    "names": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ],
+    "slugs": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "updated": "2026-12-24",
+    "saveNote": "**En el iPhone:** toca un fondo para abrirlo a tamaño completo, mantén presionada la imagen y toca **Guardar en Fotos**. En Fotos, toca **Compartir** y luego **Fondo de pantalla**.",
+    "grid": "El mes de un vistazo",
+    "ownTitle": "Haz tu propia versión",
+    "ownText": "¿Quieres otro color, tu propia foto detrás de las fechas o la medida exacta de tu iPhone? Usa el [creador gratuito de fondos con calendario](calendar-maker). Para un calendario que muestre tus eventos reales, mira [cómo poner el calendario en la pantalla de bloqueo](calendar).",
+    "others": "Otros meses",
+    "all": "Todos los fondos con calendario 2027"
+  },
+  "maker": {
+    "show": "Qué dibujar",
+    "month": "Un mes",
+    "year": "Todo el año",
+    "whichMonth": "Mes",
+    "start": "La semana empieza en",
+    "sunday": "Domingo",
+    "monday": "Lunes",
+    "style": "Fondo",
+    "color": "Color",
+    "black": "Negro",
+    "light": "Claro",
+    "photo": "Tu foto",
+    "choosePhoto": "Elegir una foto",
+    "accent": "Color de acento",
+    "redSundays": "Domingos en rojo",
+    "model": "Modelo de iPhone",
+    "save": "Guardar el fondo",
+    "hint": "En el iPhone, toca Guardar imagen en la hoja que se abre. El fondo te espera en Fotos.",
+    "privacy": "Se dibuja en tu navegador. Tu foto nunca sale de tu celular.",
+    "preview": "Vista previa de tu fondo con calendario",
+    "whichYear": "Año",
+    "accents": {
+      "plain": "Sin acento",
+      "indigo": "Índigo",
+      "sky": "Azul cielo",
+      "green": "Verde",
+      "amber": "Ámbar",
+      "rose": "Rosa"
+    }
+  },
+  "templates": {
+    "free": "Gratis",
+    "pro": "Pro",
+    "alt": "Plantilla {name} en la pantalla de bloqueo de un iPhone",
+    "items": {
+      "today_dashboard": {
+        "name": "Tablero de hoy",
+        "text": "La fecha, los eventos de hoy, tu top 3 y tu lista de pendientes: todo el día en una pantalla."
+      },
+      "minimal_agenda": {
+        "name": "Agenda minimalista",
+        "text": "Solo la fecha y los eventos de hoy, hasta seis."
+      },
+      "just_todo": {
+        "name": "Solo tareas",
+        "text": "Una lista concentrada de hasta ocho tareas, con las terminadas tachadas."
+      },
+      "countdown": {
+        "name": "Cuenta regresiva",
+        "text": "Los días que faltan para un viaje, un examen o un lanzamiento, con tu top 3 debajo."
+      },
+      "morning_briefing": {
+        "name": "Resumen matutino",
+        "text": "Los eventos de hoy y una nota corta para ti."
+      },
+      "student_planner": {
+        "name": "Planificador de estudiante",
+        "text": "Los días para el examen, las tareas por entregar y un recordatorio."
+      },
+      "minimal_notes": {
+        "name": "Notas minimalistas",
+        "text": "Hasta seis líneas de tu propio texto: una lista, una meta, una frase para recordar."
+      },
+      "priority_focus": {
+        "name": "Enfoque en prioridades",
+        "text": "Tres prioridades, grandes y claras. Nada más."
+      },
+      "weekly_overview": {
+        "name": "Resumen semanal",
+        "text": "Los eventos de los próximos días en una sola lista, hasta ocho."
+      },
+      "dark_focus": {
+        "name": "Enfoque oscuro",
+        "text": "Primero las prioridades, luego el horario de hoy."
+      },
+      "split_layout": {
+        "name": "Diseño dividido",
+        "text": "El horario arriba, las tareas abajo."
+      },
+      "fitness": {
+        "name": "Fitness",
+        "text": "Los días para la carrera y el entrenamiento de hoy."
+      },
+      "meeting_day": {
+        "name": "Día de reuniones",
+        "text": "Un día lleno de reuniones, hasta ocho, con tus prioridades debajo."
+      },
+      "full_dashboard": {
+        "name": "Tablero completo",
+        "text": "Eventos, top 3, cuenta regresiva, pendientes y notas en una misma pantalla."
+      }
+    }
+  },
+  "sizes": {
+    "model": "iPhone",
+    "pixels": "Tamaño del fondo (píxeles)",
+    "ratio": "Proporción",
+    "outer": "iPhone Duo (pantalla exterior)",
+    "inner": "iPhone Duo (pantalla interior)"
+  },
+  "clip": {
+    "label": "Video corto: la automatización de la mañana, paso a paso"
+  },
+  "notFound": {
+    "title": "Esta página no está aquí",
+    "text": "Quizá cambió de lugar. Prueba con la página de inicio o con las guías.",
+    "home": "Ir al inicio"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Calendário na Tela de Bloqueio do iPhone | Lock Screen Studio",
+  "description": "Sua agenda, tarefas, prioridades e contagens regressivas no papel de parede do iPhone. Um novo toda manhã. Comece grátis, sem conta.",
+  "hero": {
+    "line1": "Seu calendário e suas tarefas",
+    "line2": "na Tela de Bloqueio do iPhone.",
+    "text": "O Lock Screen Studio desenha no seu papel de parede os eventos de hoje, suas tarefas, prioridades e contagens regressivas. Você configura uma vez, e o app Atalhos da Apple coloca um novo na Tela de Bloqueio toda manhã.",
+    "secondary": "Ver os 14 modelos",
+    "note": "Grátis para começar · iOS 17 ou mais recente",
+    "alt": "Tela de Bloqueio de um iPhone com o calendário do mês e os eventos de hoje abaixo do relógio"
+  },
+  "showcase": {
+    "todo": "Lista de tarefas e Top 3 prioridades na Tela de Bloqueio de um iPhone",
+    "morning": "Agenda de hoje na Tela de Bloqueio de um iPhone às 7h",
+    "reminders": "Lista do app Lembretes na Tela de Bloqueio de um iPhone",
+    "countdown": "Contagem regressiva para uma viagem na Tela de Bloqueio de um iPhone",
+    "streak": "Sequência de hábitos e mapa de calor na Tela de Bloqueio de um iPhone",
+    "calendar": "Calendário do mês na Tela de Bloqueio de um iPhone",
+    "theme": "Escolha de cores e fundos no Lock Screen Studio"
+  },
+  "auto": {
+    "line1": "Um papel de parede novo.",
+    "line2": "Toda manhã.",
+    "text": "Uma automação no app Atalhos da Apple cria o papel de parede de hoje no horário que você escolher e o coloca na Tela de Bloqueio sem perguntar nada. Funciona com os modelos grátis, no iOS 26 e no iOS 27.",
+    "link": "Ver a configuração de dois minutos"
+  },
+  "widget": {
+    "eyebrow": "Widget interativo",
+    "line1": "Marque as tarefas",
+    "line2": "direto na Tela de Início.",
+    "text": "Um toque marca a tarefa como feita, sem abrir o app. O papel de parede se atualiza na próxima vez que for desenhado.",
+    "today": "Hoje",
+    "todos": ["Responder o e-mail da Sara", "Revisar o orçamento", "Academia às 18h"],
+    "items": [
+      { "title": "Toque para concluir", "text": "Marque o que já fez direto no widget, no tamanho pequeno ou médio." },
+      { "title": "Uma lista só", "text": "O app, o widget e o papel de parede leem a mesma lista." },
+      { "title": "Progresso na Tela de Bloqueio", "text": "Um widget pequeno na Tela de Bloqueio mostra quantas tarefas de hoje você já fez." }
+    ]
+  },
+  "customize": {
+    "eyebrow": "Do seu jeito",
+    "title": "Seus painéis, suas cores, sua foto.",
+    "text": "Comece por um modelo e depois decida o que entra nele: ligue ou desligue painéis, mude a ordem e escolha o visual.",
+    "items": [
+      "14 modelos para começar",
+      "Nove painéis: eventos, tarefas, Top 3, contagem regressiva, notas e mais",
+      "Fundos claros, escuros, em degradê ou com foto",
+      "Tamanho, fonte e posição do texto",
+      "Desenhado no tamanho exato da tela do seu iPhone"
+    ]
+  },
+  "templates": {
+    "title": "Um modelo para cada dia.",
+    "text": "De uma única lista de tarefas ao dia inteiro de uma olhada.",
+    "link": "Ver os 14 modelos"
+  },
+  "how": {
+    "title": "Pronto em poucos minutos.",
+    "text": "Três passos para uma Tela de Bloqueio que conhece o seu dia.",
+    "steps": [
+      { "title": "Escolha um modelo", "text": "São catorze: agenda, lista de tarefas, contagem regressiva, planner escolar, dia de reuniões e mais." },
+      { "title": "Deixe com a sua cara", "text": "Ligue ou desligue painéis, mude a ordem, conecte seus calendários e uma lista do app Lembretes e escolha as cores." },
+      { "title": "Deixe funcionar", "text": "Salve o papel de parede você mesmo ou deixe o app Atalhos desenhar e aplicar um novo toda manhã." }
+    ]
+  },
+  "free": {
+    "title": "Grátis para a sua Tela de Bloqueio",
+    "text": "Para usar estes, não precisa de app."
+  },
+  "faq": {
+    "title": "Perguntas e respostas",
+    "items": [
+      { "q": "O Lock Screen Studio é grátis?", "a": "Sim, para começar e para continuar usando. Sete dos 14 modelos, seis painéis, a automação da manhã e três papéis de parede salvos por dia são grátis, sem conta e sem anúncios. O Pro inclui os outros modelos, o calendário do mês, os painéis de hábitos e de frases, degradês, fundos com foto, mais cores e fontes e exportações ilimitadas." },
+      { "q": "O papel de parede muda sozinho todo dia?", "a": "Sim, depois que você configura uma automação no app Atalhos da Apple. No horário que você escolher, ela executa a ação Gerar Imagem de Fundo de Hoje, do Lock Screen Studio, e em seguida a ação Definir Foto da Imagem de Fundo, da própria Apple. Com Mostrar Pré-visualização desativado, o iOS 26 e o iOS 27 trocam a Tela de Bloqueio sem perguntar." },
+      { "q": "Funciona com o Google Agenda e o Outlook?", "a": "Sim. O app lê os calendários do seu iPhone, então qualquer conta que você adicionar em Ajustes aparece: iCloud, Google, Outlook e Exchange." },
+      { "q": "Posso usar minha lista do app Lembretes?", "a": "Sim. O painel A Fazer pode mostrar uma lista do Lembretes que você escolher, tarefas digitadas no app ou as duas juntas, filtradas por hoje ou pelos próximos 7 dias." },
+      { "q": "Se eu concluir uma tarefa, o papel de parede muda na hora?", "a": "Não. O papel de parede é uma imagem, então ele muda na próxima vez que for desenhado. Enquanto isso, o widget da Tela de Início permite marcar tarefas como feitas e o widget da Tela de Bloqueio mostra o seu progresso." },
+      { "q": "Em quais iPhones funciona?", "a": "Em qualquer iPhone com iOS 17 ou mais recente. O papel de parede é desenhado para a tela do seu modelo, do iPhone 12 ao iPhone 18 Pro Max; modelos mais antigos recebem o tamanho mais próximo. A troca automática descrita aqui é para iOS 26 e iOS 27." },
+      { "q": "Posso colocar o calendário sobre a minha própria foto?", "a": "Sim, os fundos com foto fazem parte do Pro. Você escolhe a foto e quanto ela fica escurecida ou desfocada, e até dez fotos podem se revezar, uma por dia." },
+      { "q": "Quanto custa o Pro?", "a": "O Pro é uma assinatura mensal ou anual, e o plano anual começa com 7 dias de teste grátis. A App Store mostra o preço na sua moeda." }
+    ]
+  },
+  "cta": {
+    "line1": "Veja o seu dia",
+    "line2": "antes de desbloquear.",
+    "text": "Baixe o Lock Screen Studio e coloque o dia de hoje na sua Tela de Bloqueio.",
+    "button": "Baixar grátis",
+    "note": "Grátis, com assinatura Pro opcional · iOS 17 ou mais recente"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "nav": {
+    "templates": "Templates",
+    "howItWorks": "How it works",
+    "wallpapers": "2027 wallpapers",
+    "guides": "Guides",
+    "getApp": "Get the app",
+    "menu": "Menu",
+    "region": "Country or region"
+  },
+  "download": "Download on the App Store",
+  "article": {
+    "home": "Home",
+    "guides": "Guides",
+    "breadcrumb": "Breadcrumb",
+    "updated": "Updated {date}",
+    "onThisPage": "On this page",
+    "more": "More for your Lock Screen",
+    "calloutTitle": "Your real calendar and to-dos, on your Lock Screen",
+    "calloutText": "Lock Screen Studio turns today's events, your to-do list and your priorities into a wallpaper, and with Apple Shortcuts a fresh one is there every morning. Works with iCloud, Google and Outlook calendars. No account, no ads."
+  },
+  "footer": {
+    "tagline": "Your calendar, priorities and to-dos on your iPhone Lock Screen. Fresh every morning.",
+    "product": "Product",
+    "free": "Free for your iPhone",
+    "guides": "Guides",
+    "faq": "FAQ",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "rights": "© {year} Lock Screen Studio by {company}. All rights reserved."
+  },
+  "wallpapers": {
+    "fullYear": "2027 full year",
+    "color": "Color",
+    "black": "Black",
+    "light": "Light",
+    "sunday": "Sunday start",
+    "monday": "Monday start",
+    "alt": "{name} calendar wallpaper for the iPhone Lock Screen",
+    "open": "Open the wallpaper",
+    "monthPage": "All {month} styles",
+    "style": "Background",
+    "start": "Weeks start on",
+    "preview": "Preview"
+  },
+  "months": {
+    "path": "2027-calendar-wallpapers/{slug}",
+    "title": "{month} 2027 Calendar Wallpaper for iPhone (Free)",
+    "description": "Free {month} 2027 calendar wallpaper for the iPhone Lock Screen, in color, black or light, with weeks starting on Sunday or Monday. No sign-up.",
+    "h1": "{month} 2027 calendar wallpaper for iPhone",
+    "label": "{month} 2027",
+    "lead": "{month} 2027 has {days} days and starts on a {weekday}.",
+    "notes": [
+      "Start the year with the whole month in sight, right under the clock.",
+      "Exactly four weeks from Monday to Sunday: with weeks starting on Monday, the month is a perfect rectangle.",
+      "The month spring begins in the northern half of the world, with every weekend easy to spot.",
+      "Put it on when March ends and keep the second quarter in view from day one.",
+      "Five Saturdays and five Sundays to plan, all in sight on your Lock Screen.",
+      "Halfway through the year: a good moment to swap in a new month and count what's left.",
+      "Holiday weeks are easier to plan when the month is on the screen you look at most.",
+      "Trips, days off and back to school: the whole month at a glance.",
+      "A fresh month for a new school year or a new project.",
+      "Five Fridays, five Saturdays and five Sundays: more weekend than usual.",
+      "Four weeks to get ready for the end of the year.",
+      "The last page of 2027, from the first of the month to New Year's Eve."
+    ],
+    "names": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "slugs": [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december"
+    ],
+    "updated": "2026-12-24",
+    "saveNote": "**On iPhone:** tap a wallpaper to open it full size, touch and hold the image, then tap **Save to Photos**. In Photos, tap **Share**, then **Use as Wallpaper**.",
+    "grid": "The month at a glance",
+    "ownTitle": "Make your own version",
+    "ownText": "Want another color, your own photo behind the dates, or your iPhone's exact size? Use the [free calendar wallpaper maker](calendar-maker). For a calendar that shows your real events, see [how to put your calendar on the Lock Screen](calendar).",
+    "others": "Other months",
+    "all": "All 2027 calendar wallpapers"
+  },
+  "maker": {
+    "show": "What to draw",
+    "month": "One month",
+    "year": "The whole year",
+    "whichMonth": "Month",
+    "start": "Weeks start on",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "style": "Background",
+    "color": "Color",
+    "black": "Black",
+    "light": "Light",
+    "photo": "Your photo",
+    "choosePhoto": "Choose a photo",
+    "accent": "Accent color",
+    "redSundays": "Sundays in red",
+    "model": "iPhone model",
+    "save": "Save the wallpaper",
+    "hint": "On iPhone, tap Save Image in the sheet that opens. The wallpaper then waits in Photos.",
+    "privacy": "Drawn in your browser. Your photo never leaves your phone.",
+    "preview": "Preview of your calendar wallpaper",
+    "whichYear": "Year",
+    "accents": {
+      "plain": "No accent",
+      "indigo": "Indigo",
+      "sky": "Sky blue",
+      "green": "Green",
+      "amber": "Amber",
+      "rose": "Rose"
+    }
+  },
+  "templates": {
+    "free": "Free",
+    "pro": "Pro",
+    "alt": "{name} template on an iPhone Lock Screen",
+    "items": {
+      "today_dashboard": {
+        "name": "Today Dashboard",
+        "text": "Date, today's events, your top 3 and your to-do list: the whole day on one screen."
+      },
+      "minimal_agenda": {
+        "name": "Minimal Agenda",
+        "text": "Only the date and today's events, up to six of them."
+      },
+      "just_todo": {
+        "name": "Just To-Do",
+        "text": "A focused list of up to eight tasks, with the finished ones crossed out."
+      },
+      "countdown": {
+        "name": "Countdown",
+        "text": "Days left until a trip, an exam or a launch, with your top 3 underneath."
+      },
+      "morning_briefing": {
+        "name": "Morning Briefing",
+        "text": "Today's events and a short note to yourself."
+      },
+      "student_planner": {
+        "name": "Student Planner",
+        "text": "Days until the exam, assignments to hand in and a reminder."
+      },
+      "minimal_notes": {
+        "name": "Minimal Notes",
+        "text": "Up to six lines of your own text: a list, a goal, a sentence to remember."
+      },
+      "priority_focus": {
+        "name": "Priority Focus",
+        "text": "Three priorities, big and clear. Nothing else."
+      },
+      "weekly_overview": {
+        "name": "Weekly Overview",
+        "text": "The events of the next days in one list, up to eight."
+      },
+      "dark_focus": {
+        "name": "Dark Focus",
+        "text": "Priorities first, then today's schedule."
+      },
+      "split_layout": {
+        "name": "Split Layout",
+        "text": "Schedule on top, tasks underneath."
+      },
+      "fitness": {
+        "name": "Fitness",
+        "text": "Days until the race and today's workout."
+      },
+      "meeting_day": {
+        "name": "Meeting Day",
+        "text": "A full day of meetings, up to eight, with your priorities below."
+      },
+      "full_dashboard": {
+        "name": "Full Dashboard",
+        "text": "Events, top 3, countdown, to-dos and notes together."
+      }
+    }
+  },
+  "sizes": {
+    "model": "iPhone",
+    "pixels": "Wallpaper size (pixels)",
+    "ratio": "Shape",
+    "outer": "iPhone Duo (outer screen)",
+    "inner": "iPhone Duo (inner screen)"
+  },
+  "clip": {
+    "label": "Short clip: the morning automation, step by step"
+  },
+  "notFound": {
+    "title": "This page isn't here",
+    "text": "It may have moved. Try the home page or the guides.",
+    "home": "Go to the home page"
+  }
+}

@@ -1,71 +1,66 @@
+import { Brand } from "@/components/Icons";
+import { RegionList } from "@/components/Navbar";
+import { getPages, getUi, homeHref } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 import { appStoreUrl } from "@/lib/links";
-import { GUIDES, WALLPAPERS_2027 } from "@/lib/site";
 
-const footerLinks = {
-  Product: [
-    { label: "Features", href: "/#features" },
-    { label: "Templates", href: "/#features" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "FAQ", href: "/#faq" },
-  ],
-  Free: [
-    { label: WALLPAPERS_2027.label, href: WALLPAPERS_2027.href },
-    ...GUIDES.map((g) => ({ label: g.label, href: g.href })),
-  ],
-  Legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-  ],
-};
+export default function Footer({ locale, pageId }: { locale: Locale; pageId: string }) {
+  const ui = getUi(locale);
+  const { footer, nav } = ui;
+  const pages = getPages(locale);
+  const home = homeHref(locale);
+  const link = (id: string) => {
+    const page = pages.get(id);
+    return page ? [{ label: page.label, href: page.href }] : [];
+  };
+  const columns = [
+    {
+      title: footer.product,
+      links: [
+        { label: nav.howItWorks, href: `${home}#how-it-works` },
+        ...link("templates"),
+        { label: footer.faq, href: `${home}#faq` },
+      ],
+    },
+    { title: footer.free, links: ["wallpapers-2027", "calendar-maker", "wallpaper-sizes"].flatMap(link) },
+    {
+      title: footer.guides,
+      links: [...pages.values()].filter((p) => p.def?.guide).map((p) => ({ label: p.label, href: p.href })),
+    },
+    {
+      title: footer.legal,
+      links: [
+        { label: footer.privacy, href: "/privacy" },
+        { label: footer.terms, href: "/terms" },
+      ],
+    },
+  ];
+  const [before, after] = footer.rights.replace("{year}", String(new Date().getFullYear())).split("{company}");
 
-export default function Footer() {
   return (
-    <footer className="border-t border-white/5 py-16 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M3 9h18" />
-                  <path d="M9 3v18" />
-                </svg>
-              </div>
-              <span className="font-semibold text-sm text-white tracking-tight">
-                Lock Screen Studio
-              </span>
-            </div>
-            <p className="mt-4 text-sm text-white/30 max-w-xs leading-relaxed">
-              Your schedule, priorities, and to-dos — right on your Lock Screen.
-              Updated daily, automatically.
-            </p>
+    <footer className="border-t border-white/5 px-6 py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="lg:col-span-2">
+            <Brand />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">{footer.tagline}</p>
+            <a
+              href={appStoreUrl(locale, "footer")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm text-indigo-300 underline decoration-indigo-300/40 underline-offset-4 hover:decoration-indigo-300"
+            >
+              {ui.download}
+            </a>
           </div>
-
-          {/* Links */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="text-sm font-semibold text-white/50 uppercase tracking-wider">
-                {title}
-              </h4>
-              <ul className="mt-4 space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/30 hover:text-white/60 transition-colors"
-                    >
-                      {link.label}
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h2 className="text-sm font-semibold text-white/80">{column.title}</h2>
+              <ul className="mt-3 space-y-1">
+                {column.links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="inline-block py-1 text-sm text-white/50 transition-colors hover:text-white/80">
+                      {l.label}
                     </a>
                   </li>
                 ))}
@@ -74,20 +69,18 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/20">
-            &copy; {new Date().getFullYear()} Lock Screen Studio by{" "}
-            <a href="https://arinitsolutions.com" className="text-white/40 hover:text-white/60 transition-colors" target="_blank" rel="noopener noreferrer">Arinitsolutions</a>. All rights reserved.
+        <div className="mt-14 border-t border-white/5 pt-8">
+          <h2 className="text-sm font-semibold text-white/80">{nav.region}</h2>
+          <div className="region-row mt-3">
+            <RegionList locale={locale} pageId={pageId} className="flex gap-2 py-1 text-sm text-white/60 hover:text-white aria-[current]:text-white" />
+          </div>
+          <p className="mt-10 text-xs text-white/40">
+            {before}
+            <a href="https://arinitsolutions.com" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white/80">
+              Arinitsolutions
+            </a>
+            {after}
           </p>
-          <a
-            href={appStoreUrl("footer")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-indigo-400/60 hover:text-indigo-400 transition-colors"
-          >
-            Download on the App Store
-          </a>
         </div>
       </div>
     </footer>

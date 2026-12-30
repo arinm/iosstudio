@@ -1,32 +1,23 @@
 import type { MetadataRoute } from "next";
-import { BASE_URL, GUIDES, GUIDES_INDEX, WALLPAPERS_2027 } from "@/lib/site";
+import { BASE_URL } from "@/lib/base";
+import { getPages, homeHref, hreflangMap, liveLocales } from "@/lib/content";
+import { monthWallpapers } from "@/lib/wallpapers";
 
-// Real dates, not "now": a lastModified that changes on every build tells
-// search engines nothing.
-const GUIDES_UPDATED = new Date("2026-12-21");
-
+// lastModified is the date written in the page, never "now": a date that
+// changes on every build tells search engines nothing.
 export default function sitemap(): MetadataRoute.Sitemap {
+  const legal = ["/privacy", "/terms"].map((path) => ({ url: `${BASE_URL}${path}`, priority: 0.2 }));
   return [
-    { url: `${BASE_URL}/`, changeFrequency: "weekly", priority: 1 },
-    {
-      url: `${BASE_URL}${WALLPAPERS_2027.href}`,
-      lastModified: GUIDES_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}${GUIDES_INDEX.href}`,
-      lastModified: GUIDES_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    ...GUIDES.map((g) => ({
-      url: `${BASE_URL}${g.href}`,
-      lastModified: GUIDES_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${BASE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    ...liveLocales().flatMap((locale) => [
+      { url: `${BASE_URL}${homeHref(locale)}`, priority: 1, alternates: { languages: hreflangMap("home", BASE_URL) } },
+      ...[...getPages(locale).values()].map((page) => ({
+        url: `${BASE_URL}${page.href}`,
+        lastModified: page.updated,
+        priority: page.def?.priority ?? 0.7,
+        alternates: { languages: hreflangMap(page.id, BASE_URL) },
+        ...(page.month && { images: monthWallpapers(locale, page.month).map((w) => `${BASE_URL}${w.src}`) }),
+      })),
+    ]),
+    ...legal,
   ];
 }

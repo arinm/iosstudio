@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "templates": "Modelos",
+    "howItWorks": "Como funciona",
+    "wallpapers": "Calendários 2027",
+    "guides": "Guias",
+    "getApp": "Baixar o app",
+    "menu": "Menu",
+    "region": "País ou região"
+  },
+  "download": "Baixar na App Store",
+  "article": {
+    "home": "Início",
+    "guides": "Guias",
+    "breadcrumb": "Trilha de navegação",
+    "updated": "Atualizado em {date}",
+    "onThisPage": "Nesta página",
+    "more": "Mais para a sua Tela de Bloqueio",
+    "calloutTitle": "Sua agenda e suas tarefas de verdade, na Tela de Bloqueio",
+    "calloutText": "O Lock Screen Studio transforma os eventos de hoje, sua lista de tarefas e suas prioridades em um papel de parede, e com o app Atalhos da Apple aparece um novo toda manhã. Funciona com os calendários do iCloud, Google e Outlook. Sem conta, sem anúncios."
+  },
+  "footer": {
+    "tagline": "Sua agenda, prioridades e tarefas na Tela de Bloqueio do iPhone. Tudo novo toda manhã.",
+    "product": "Produto",
+    "free": "Grátis para o seu iPhone",
+    "guides": "Guias",
+    "faq": "Perguntas frequentes",
+    "legal": "Informações legais",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos de Serviço",
+    "rights": "© {year} Lock Screen Studio por {company}. Todos os direitos reservados."
+  },
+  "wallpapers": {
+    "fullYear": "Calendário de 2027 inteiro",
+    "color": "Colorido",
+    "black": "Preto",
+    "light": "Claro",
+    "sunday": "Começa no domingo",
+    "monday": "Começa na segunda",
+    "alt": "{name}: papel de parede para a Tela de Bloqueio do iPhone",
+    "open": "Abrir o papel de parede",
+    "monthPage": "Todos os estilos de {month}",
+    "style": "Fundo",
+    "start": "A semana começa",
+    "preview": "Prévia"
+  },
+  "months": {
+    "path": "papel-de-parede-calendario-2027/{slug}",
+    "title": "Papel de parede calendário {month} 2027 grátis para iPhone",
+    "description": "Papel de parede grátis com o calendário de {month} 2027 para iPhone: colorido, preto ou claro, começando no domingo ou na segunda. Sem cadastro.",
+    "h1": "Papel de parede com calendário de {month} 2027 para iPhone",
+    "label": "Calendário de {month}",
+    "lead": "Em 2027, {month} tem {days} dias, e o primeiro dia do mês é {weekday}.",
+    "notes": [
+      "Comece o ano com o mês inteiro à vista, logo abaixo do relógio.",
+      "São quatro semanas certinhas de segunda a domingo: com a semana começando na segunda, o mês vira um retângulo perfeito.",
+      "É o mês em que o outono começa no Brasil, com todos os fins de semana fáceis de achar.",
+      "Coloque na tela quando março acabar e acompanhe o segundo trimestre desde o primeiro dia.",
+      "Cinco sábados e cinco domingos para planejar, todos à vista na Tela de Bloqueio.",
+      "Metade do ano: uma boa hora para trocar de mês e contar o que falta.",
+      "Mês de férias escolares: fica mais fácil se organizar com o mês na tela que você mais olha.",
+      "Volta às aulas, viagens e folgas: o mês inteiro de uma olhada.",
+      "A primavera começa no Brasil: um bom mês para tirar um projeto novo do papel.",
+      "Cinco sextas, cinco sábados e cinco domingos: mais fim de semana que o normal.",
+      "Quatro semanas para se preparar para o fim do ano.",
+      "A última página de 2027, do primeiro dia do mês até a véspera de Ano-Novo."
+    ],
+    "names": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "slugs": ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "updated": "2026-12-24",
+    "saveNote": "**No iPhone:** toque em um papel de parede para abrir em tamanho real, mantenha a imagem pressionada e depois toque em **Salvar em Fotos**. No app Fotos, toque em **Compartilhar** e em **Imagem de Fundo**.",
+    "grid": "O mês de uma olhada",
+    "ownTitle": "Faça a sua versão",
+    "ownText": "Quer outra cor, sua própria foto atrás das datas ou o tamanho exato do seu iPhone? Use o [criador grátis de papel de parede com calendário](calendar-maker). Para um calendário que mostra seus eventos de verdade, veja [como colocar o calendário na Tela de Bloqueio](calendar).",
+    "others": "Outros meses",
+    "all": "Todos os papéis de parede com calendário 2027"
+  },
+  "maker": {
+    "show": "O que desenhar",
+    "month": "Um mês",
+    "year": "O ano inteiro",
+    "whichMonth": "Mês",
+    "start": "A semana começa",
+    "sunday": "Domingo",
+    "monday": "Segunda",
+    "style": "Fundo",
+    "color": "Colorido",
+    "black": "Preto",
+    "light": "Claro",
+    "photo": "Sua foto",
+    "choosePhoto": "Escolher uma foto",
+    "accent": "Cor de destaque",
+    "redSundays": "Domingos em vermelho",
+    "model": "Modelo de iPhone",
+    "save": "Salvar o papel de parede",
+    "hint": "No iPhone, toque em Salvar Imagem na janela que abrir. Depois disso, o papel de parede está no app Fotos.",
+    "privacy": "Desenhado no seu navegador. Sua foto nunca sai do seu celular.",
+    "preview": "Prévia do seu papel de parede com calendário",
+    "whichYear": "Ano",
+    "accents": {
+      "plain": "Sem destaque",
+      "indigo": "Índigo",
+      "sky": "Azul-céu",
+      "green": "Verde",
+      "amber": "Âmbar",
+      "rose": "Rosa"
+    }
+  },
+  "templates": {
+    "free": "Grátis",
+    "pro": "Pro",
+    "alt": "Modelo {name} na Tela de Bloqueio de um iPhone",
+    "items": {
+      "today_dashboard": { "name": "Painel de Hoje", "text": "Data, eventos de hoje, seu Top 3 e sua lista de tarefas: o dia inteiro em uma tela." },
+      "minimal_agenda": { "name": "Agenda Mínima", "text": "Só a data e os eventos de hoje, até seis." },
+      "just_todo": { "name": "Só Tarefas", "text": "Uma lista enxuta com até oito tarefas, com as concluídas riscadas." },
+      "countdown": { "name": "Contagem Regressiva", "text": "Os dias que faltam para uma viagem, uma prova ou um lançamento, com seu Top 3 embaixo." },
+      "morning_briefing": { "name": "Resumo do Dia", "text": "Os eventos de hoje e um recado curto para você." },
+      "student_planner": { "name": "Planner Escolar", "text": "Dias até a prova, trabalhos para entregar e um lembrete." },
+      "minimal_notes": { "name": "Notas Mínimas", "text": "Até seis linhas de texto seu: uma lista, uma meta, uma frase para lembrar." },
+      "priority_focus": { "name": "Foco Prioritário", "text": "Três prioridades, grandes e claras. Nada mais." },
+      "weekly_overview": { "name": "Visão Semanal", "text": "Os eventos dos próximos dias em uma só lista, até oito." },
+      "dark_focus": { "name": "Foco Escuro", "text": "Primeiro as prioridades, depois a agenda de hoje." },
+      "split_layout": { "name": "Layout Dividido", "text": "Agenda em cima, tarefas embaixo." },
+      "fitness": { "name": "Fitness", "text": "Dias até a corrida e o treino de hoje." },
+      "meeting_day": { "name": "Dia de Reuniões", "text": "Um dia cheio de reuniões, até oito, com suas prioridades embaixo." },
+      "full_dashboard": { "name": "Painel Completo", "text": "Eventos, Top 3, contagem regressiva, tarefas e notas juntos." }
+    }
+  },
+  "sizes": {
+    "model": "iPhone",
+    "pixels": "Tamanho do papel de parede (pixels)",
+    "ratio": "Formato",
+    "outer": "iPhone Duo (tela externa)",
+    "inner": "iPhone Duo (tela interna)"
+  },
+  "clip": {
+    "label": "Vídeo curto: a automação da manhã, passo a passo"
+  },
+  "notFound": {
+    "title": "Esta página não está aqui",
+    "text": "Talvez ela tenha mudado de lugar. Tente a página inicial ou os guias.",
+    "home": "Ir para a página inicial"
+  }
+}

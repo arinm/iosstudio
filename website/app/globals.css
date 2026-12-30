@@ -3,28 +3,47 @@
 @theme inline {
   --color-background: #000000;
   --color-foreground: #ffffff;
-  --color-muted: rgba(255, 255, 255, 0.5);
-  --color-accent: #6366f1;
-  --color-accent-light: #818cf8;
-  --color-card: rgba(255, 255, 255, 0.05);
-  --color-card-border: rgba(255, 255, 255, 0.08);
   --font-sans: var(--font-inter);
 }
 
-* {
-  scroll-behavior: smooth;
+html {
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background: #000000;
   color: #ffffff;
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+}
+/* Inter has no Japanese or Korean letters. */
+:lang(ja) body {
+  font-family: var(--font-inter), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-break: strict;
+}
+:lang(ko) body {
+  font-family: var(--font-inter), "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+/* Japanese breaks between phrases instead of inside them, where supported. */
+:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+
+:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -34,44 +53,42 @@ body {
   border-radius: 3px;
 }
 
-/* Phone showcase infinite scroll */
+/* Phone showcase: two endless rows; without motion they scroll by hand. */
 @keyframes scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 @keyframes scroll-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  from { transform: translateX(-50%); }
 }
-.animate-scroll-left {
-  animation: scroll-left 40s linear infinite;
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
 }
-.animate-scroll-right {
-  animation: scroll-right 40s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .animate-scroll-left {
+    animation: scroll-left 60s linear infinite;
+  }
+  .animate-scroll-right {
+    animation: scroll-right 60s linear infinite;
+  }
+  /* Sections rise in as they are scrolled to, where the browser can do it
+     without a script. Everywhere else they are simply there. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-edges {
+    overflow-x: auto;
+  }
 }
 
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-.animate-float-delay-1 {
-  animation: float 3s ease-in-out 0.5s infinite;
-}
-.animate-float-delay-2 {
-  animation: float 3s ease-in-out 1s infinite;
-}
-.animate-float-delay-3 {
-  animation: float 3s ease-in-out 1.5s infinite;
-}
-.animate-float-delay-4 {
-  animation: float 3s ease-in-out 2s infinite;
-}
-
-/* Gradient text */
 .gradient-text {
   background: linear-gradient(135deg, #ffffff 0%, #6366f1 100%);
   -webkit-background-clip: text;
@@ -79,18 +96,50 @@ body {
   background-clip: text;
 }
 
-/* Glow effect */
-.glow-indigo {
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.3), 0 0 80px rgba(99, 102, 241, 0.1);
-}
-
-/* Fade edges for carousel */
 .fade-edges {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Guides and the wallpaper page: long-form text on the dark site. */
+/* Header menus: native popovers, placed under the header. */
+.menu {
+  position: fixed;
+  inset: 4.5rem max(1rem, calc((100vw - 72rem) / 2 + 1.5rem)) auto auto;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.4rem;
+  background: #151518;
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+@supports not selector(:popover-open) {
+  [popover] {
+    display: none;
+  }
+}
+.region-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+details.faq summary {
+  list-style: none;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq svg {
+  transition: transform 0.2s ease;
+}
+details.faq[open] svg {
+  transform: rotate(45deg);
+}
+
+/* Guides and the wallpaper pages: long-form text on the dark site. */
 .article > * {
   max-width: 48rem;
   margin-left: auto;
@@ -115,8 +164,9 @@ body {
 }
 .article p,
 .article li {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   line-height: 1.75;
+  overflow-wrap: break-word;
 }
 .article p {
   margin-top: 1.1rem;
@@ -140,17 +190,20 @@ body {
   color: rgba(129, 140, 248, 0.8);
   font-weight: 600;
 }
-.article strong {
+.article strong,
+.article-lead strong {
   color: rgba(255, 255, 255, 0.92);
   font-weight: 600;
 }
-.article a {
+.article a,
+.article-lead a {
   color: #a5b4fc;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: rgba(165, 180, 252, 0.4);
 }
-.article a:hover {
+.article a:hover,
+.article-lead a:hover {
   text-decoration-color: #a5b4fc;
 }
 .article .note {
@@ -160,4 +213,214 @@ body {
 }
 .article .note p {
   margin-top: 0.4rem;
+}
+
+.article .table {
+  display: block;
+  margin-top: 1.75rem;
+  overflow-x: auto;
+}
+.article .table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.article .table :is(th, td) {
+  padding: 0.85rem 1.25rem 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+.article .table th {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.article .table tbody th {
+  min-width: 9rem;
+}
+
+.article .phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem 1.75rem;
+  margin-top: 2.25rem;
+}
+.article .phones figure {
+  width: min(220px, 42%);
+}
+.article .phones figure:only-child {
+  width: 240px;
+}
+.article .phones figcaption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.article .month-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.article .month-links li {
+  margin: 0;
+  padding: 0;
+}
+.article .month-links a {
+  display: inline-block;
+  padding: 0.55rem 0;
+}
+
+.month-grid {
+  width: 100%;
+  margin-top: 1.5rem;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.month-grid th {
+  padding-bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+.month-grid td {
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+.month-grid.red-sundays .sunday {
+  color: #ff8f8a;
+}
+
+/* Form controls of the wallpaper pages. */
+.choice legend,
+.swatches legend,
+.field span {
+  margin-bottom: 0.55rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.choice > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+.choice input,
+.swatches input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice label span {
+  display: block;
+  padding: 0.6rem 1.05rem;
+  border-radius: 1.3rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+}
+.choice input:checked + span {
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+.choice input:focus-visible + span,
+.swatches input:focus-visible + span {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+.maker {
+  display: grid;
+  gap: 1.75rem;
+}
+.field span {
+  display: block;
+}
+.field select {
+  width: 100%;
+  min-width: 8rem;
+  height: 2.9rem;
+  padding: 0 2.4rem 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.9rem;
+  appearance: none;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.95rem center;
+}
+.field option {
+  color: #111;
+}
+.file span {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.file input {
+  max-width: 100%;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.file input::file-selector-button {
+  margin-right: 0.9rem;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.swatches > div {
+  display: flex;
+  gap: 0.35rem;
+}
+.swatches label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.swatches label span {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+}
+.swatches input:checked + span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+.check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: #6366f1;
 }

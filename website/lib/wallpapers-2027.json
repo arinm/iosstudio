@@ -1,0 +1,212 @@
+{
+ "en": {
+  "folder": "",
+  "year": "2027-calendar-wallpaper-iphone",
+  "months": [
+   "january-2027-calendar-wallpaper-iphone",
+   "february-2027-calendar-wallpaper-iphone",
+   "march-2027-calendar-wallpaper-iphone",
+   "april-2027-calendar-wallpaper-iphone",
+   "may-2027-calendar-wallpaper-iphone",
+   "june-2027-calendar-wallpaper-iphone",
+   "july-2027-calendar-wallpaper-iphone",
+   "august-2027-calendar-wallpaper-iphone",
+   "september-2027-calendar-wallpaper-iphone",
+   "october-2027-calendar-wallpaper-iphone",
+   "november-2027-calendar-wallpaper-iphone",
+   "december-2027-calendar-wallpaper-iphone"
+  ],
+  "names": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "days": [
+   "S",
+   "M",
+   "T",
+   "W",
+   "T",
+   "F",
+   "S"
+  ],
+  "redSundays": false
+ },
+ "ja": {
+  "folder": "ja/",
+  "year": "2027-calendar-kabegami-iphone",
+  "months": [
+   "2027-1gatsu-calendar-kabegami-iphone",
+   "2027-2gatsu-calendar-kabegami-iphone",
+   "2027-3gatsu-calendar-kabegami-iphone",
+   "2027-4gatsu-calendar-kabegami-iphone",
+   "2027-5gatsu-calendar-kabegami-iphone",
+   "2027-6gatsu-calendar-kabegami-iphone",
+   "2027-7gatsu-calendar-kabegami-iphone",
+   "2027-8gatsu-calendar-kabegami-iphone",
+   "2027-9gatsu-calendar-kabegami-iphone",
+   "2027-10gatsu-calendar-kabegami-iphone",
+   "2027-11gatsu-calendar-kabegami-iphone",
+   "2027-12gatsu-calendar-kabegami-iphone"
+  ],
+  "names": [
+   "1月",
+   "2月",
+   "3月",
+   "4月",
+   "5月",
+   "6月",
+   "7月",
+   "8月",
+   "9月",
+   "10月",
+   "11月",
+   "12月"
+  ],
+  "days": [
+   "日",
+   "月",
+   "火",
+   "水",
+   "木",
+   "金",
+   "土"
+  ],
+  "redSundays": true
+ },
+ "ko": {
+  "folder": "ko/",
+  "year": "2027-dallyeok-baegyeonghwamyeon-iphone",
+  "months": [
+   "2027-1wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-2wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-3wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-4wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-5wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-6wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-7wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-8wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-9wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-10wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-11wol-dallyeok-baegyeonghwamyeon-iphone",
+   "2027-12wol-dallyeok-baegyeonghwamyeon-iphone"
+  ],
+  "names": [
+   "1월",
+   "2월",
+   "3월",
+   "4월",
+   "5월",
+   "6월",
+   "7월",
+   "8월",
+   "9월",
+   "10월",
+   "11월",
+   "12월"
+  ],
+  "days": [
+   "일",
+   "월",
+   "화",
+   "수",
+   "목",
+   "금",
+   "토"
+  ],
+  "redSundays": true
+ },
+ "es": {
+  "folder": "es/",
+  "year": "fondo-de-pantalla-calendario-2027-iphone",
+  "months": [
+   "fondo-de-pantalla-calendario-enero-2027-iphone",
+   "fondo-de-pantalla-calendario-febrero-2027-iphone",
+   "fondo-de-pantalla-calendario-marzo-2027-iphone",
+   "fondo-de-pantalla-calendario-abril-2027-iphone",
+   "fondo-de-pantalla-calendario-mayo-2027-iphone",
+   "fondo-de-pantalla-calendario-junio-2027-iphone",
+   "fondo-de-pantalla-calendario-julio-2027-iphone",
+   "fondo-de-pantalla-calendario-agosto-2027-iphone",
+   "fondo-de-pantalla-calendario-septiembre-2027-iphone",
+   "fondo-de-pantalla-calendario-octubre-2027-iphone",
+   "fondo-de-pantalla-calendario-noviembre-2027-iphone",
+   "fondo-de-pantalla-calendario-diciembre-2027-iphone"
+  ],
+  "names": [
+   "Enero",
+   "Febrero",
+   "Marzo",
+   "Abril",
+   "Mayo",
+   "Junio",
+   "Julio",
+   "Agosto",
+   "Septiembre",
+   "Octubre",
+   "Noviembre",
+   "Diciembre"
+  ],
+  "days": [
+   "D",
+   "L",
+   "M",
+   "M",
+   "J",
+   "V",
+   "S"
+  ],
+  "redSundays": false
+ },
+ "pt": {
+  "folder": "pt/",
+  "year": "papel-de-parede-calendario-2027-iphone",
+  "months": [
+   "papel-de-parede-calendario-janeiro-2027-iphone",
+   "papel-de-parede-calendario-fevereiro-2027-iphone",
+   "papel-de-parede-calendario-marco-2027-iphone",
+   "papel-de-parede-calendario-abril-2027-iphone",
+   "papel-de-parede-calendario-maio-2027-iphone",
+   "papel-de-parede-calendario-junho-2027-iphone",
+   "papel-de-parede-calendario-julho-2027-iphone",
+   "papel-de-parede-calendario-agosto-2027-iphone",
+   "papel-de-parede-calendario-setembro-2027-iphone",
+   "papel-de-parede-calendario-outubro-2027-iphone",
+   "papel-de-parede-calendario-novembro-2027-iphone",
+   "papel-de-parede-calendario-dezembro-2027-iphone"
+  ],
+  "names": [
+   "Janeiro",
+   "Fevereiro",
+   "Março",
+   "Abril",
+   "Maio",
+   "Junho",
+   "Julho",
+   "Agosto",
+   "Setembro",
+   "Outubro",
+   "Novembro",
+   "Dezembro"
+  ],
+  "days": [
+   "D",
+   "S",
+   "T",
+   "Q",
+   "Q",
+   "S",
+   "S"
+  ],
+  "redSundays": false
+ }
+}
